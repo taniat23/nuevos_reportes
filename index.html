@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EcoReport</title>
+    <!-- Tailwind CSS CDN for guaranteed styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- html2pdf Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              medical: {
+                50: '#f8fafc',
+                100: '#f1f5f9',
+                500: '#3b82f6',
+                600: '#2563eb',
+                800: '#1e40af',
+                900: '#0f172a',
+              }
+            },
+            fontFamily: {
+              sans: ['Arial', 'Helvetica', 'sans-serif'],
+              serif: ['Times New Roman', 'serif'],
+            }
+          }
+        }
+      }
+    </script>
+    
+    <style>
+      @page {
+        size: A4;
+        margin: 0;
+      }
+      
+      @media print {
+        body { 
+          background-color: white; 
+          -webkit-print-color-adjust: exact; 
+        }
+        .no-print { 
+          display: none !important; 
+        }
+        #root { 
+          width: 100%; 
+          margin: 0; 
+          padding: 0; 
+        }
+        .report-preview {
+          width: 210mm !important;
+          min-height: 297mm !important; /* Permite crecer si hay mucho contenido */
+          height: auto !important;      /* Evita el corte de contenido */
+          padding: 15mm !important;
+          margin: 0 !important;
+          border: none !important;
+          box-shadow: none !important;
+          page-break-after: always;
+          position: absolute;
+          top: 0;
+          left: 0;
+        }
+        /* Hide scrollbars in print */
+        ::-webkit-scrollbar {
+          display: none;
+        }
+      }
+      
+      /* Web view styles */
+      body {
+        background-color: #f1f5f9;
+      }
+      
+      input[type=range] { -webkit-appearance: none; background: transparent; }
+      input[type=range]::-webkit-slider-thumb {
+        -webkit-appearance: none; height: 16px; width: 16px;
+        border-radius: 50%; background: #2563eb; cursor: pointer; margin-top: -6px; 
+      }
+      input[type=range]::-webkit-slider-runnable-track {
+        width: 100%; height: 4px; cursor: pointer; background: #cbd5e1; border-radius: 2px;
+      }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.33.0",
+    "lucide-react": "https://esm.sh/lucide-react@^0.561.0",
+    "react-easy-crop": "https://esm.sh/react-easy-crop@^5.5.6",
+    "@vitejs/plugin-react": "https://esm.sh/@vitejs/plugin-react@^5.1.2",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "vite": "https://esm.sh/vite@^7.2.7"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="antialiased text-slate-900">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,8 @@
+
+{
+  "name": "EcoReport",
+  "description": "Sistema profesional de informes de ecografía con IA y gestión de historial clínico.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
